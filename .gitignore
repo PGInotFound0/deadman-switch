@@ -1,5 +1,6 @@
 .env
 *.env
+/target/
 android/.gradle/
 android/**/build/
 *.apk

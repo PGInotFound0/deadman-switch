@@ -1,5 +1,5 @@
 [Unit]
-Description=Deadman Switch check-in timer
+Description=Deadman Switch check-in timer and dashboard
 After=network-online.target
 Wants=network-online.target
 

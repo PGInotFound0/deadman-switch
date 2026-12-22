@@ -2,8 +2,13 @@
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo 'Run as root.' >&2; exit 1; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-command -v go >/dev/null || { apt-get update && apt-get install -y golang-go; }
-if [[ -x "$ROOT/deadman-switch" ]]; then BIN="$ROOT/deadman-switch"; else BIN=$(mktemp); trap 'rm -f "$BIN"' EXIT; (cd "$ROOT" && go build -o "$BIN" ./cmd/deadman); fi
+if ! command -v rustup >/dev/null; then
+  apt-get update && apt-get install -y curl build-essential pkg-config
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+fi
+source "$HOME/.cargo/env"
+(cd "$ROOT" && cargo build --locked --release)
+BIN="$ROOT/target/release/deadman-switch"
 id deadman-switch >/dev/null 2>&1 || useradd --system --home-dir /var/lib/deadman-switch --create-home --shell /usr/sbin/nologin deadman-switch
 install -d -o root -g deadman-switch -m 0750 /etc/deadman-switch
 install -d -o deadman-switch -g deadman-switch -m 0750 /var/lib/deadman-switch
