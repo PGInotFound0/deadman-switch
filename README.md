@@ -2,6 +2,20 @@
 
 A small self-hosted check-in timer written in Rust. If you miss a check-in, it sends one message to a Discord channel through an incoming webhook. Reset it from the included Android app or the responsive browser dashboard served by the same process.
 
+## Screenshots
+
+**PC dashboard**
+
+![Deadman Switch desktop dashboard](docs/screenshots/web-desktop.png)
+
+**Mobile dashboard**
+
+![Deadman Switch mobile dashboard](docs/screenshots/web-mobile.png)
+
+**Android app**
+
+![Deadman Switch Android app](docs/screenshots/android-app.png)
+
 ## Safety and delivery
 
 This service cannot guarantee delivery. Keep a second check-in method and test with a short interval and a private destination. The first run starts the timer immediately. A successful send is recorded to disk and will not repeat unless reset.
