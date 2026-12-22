@@ -1,4 +1,4 @@
-param([string]$BinaryPath, [string]$Version = '0.2.1')
+param([string]$BinaryPath, [string]$Version = '0.3.0')
 $ErrorActionPreference = 'Stop'
 $TaskName = 'Deadman Switch'
 $InstallDir = Join-Path $env:ProgramFiles 'Deadman Switch'
@@ -35,28 +35,10 @@ Set-Acl -Path $DataDir -AclObject $acl
 
 $config = Join-Path $DataDir 'deadman-switch.env'
 if (-not (Test-Path $config)) {
-    $token = Read-Host 'Reset token (input hidden)' -AsSecureString
-    $tokenPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($token)
-    try { $tokenValue = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPtr) }
-    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPtr) }
-    $webhook = Read-Host 'Discord incoming webhook URL'
-    $message = Read-Host 'Message to send when the timer expires'
-    $mediaUrl = Read-Host 'Optional public media URL (press Enter to skip)'
-    $interval = Read-Host 'Check-in interval (default 720h)'
-    if ([string]::IsNullOrWhiteSpace($interval)) { $interval = '720h' }
-    if ([string]::IsNullOrWhiteSpace($tokenValue) -or [string]::IsNullOrWhiteSpace($webhook) -or [string]::IsNullOrWhiteSpace($message)) {
-        throw 'Reset token, webhook URL, and message are required.'
-    }
     @(
-        "DMS_RESET_TOKEN=$tokenValue"
-        "DMS_DISCORD_WEBHOOK=$webhook"
-        "DMS_MESSAGE=$message"
-        "DMS_MEDIA_URL=$mediaUrl"
-        "DMS_INTERVAL=$interval"
         'DMS_LISTEN=127.0.0.1:8787'
         "DMS_STATE_FILE=$(Join-Path $DataDir 'state.json')"
     ) | Set-Content -Path $config -Encoding utf8
-    $tokenValue = $null
 }
 
 $runner = Join-Path $DataDir 'run.ps1'

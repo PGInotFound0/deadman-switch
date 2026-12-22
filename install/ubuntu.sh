@@ -16,4 +16,4 @@ install -o root -g root -m 0755 "$BIN" /usr/local/bin/deadman-switch
 install -o root -g deadman-switch -m 0640 "$ROOT/install/deadman-switch.service" /etc/systemd/system/deadman-switch.service
 [[ -e /etc/deadman-switch.env ]] || install -o root -g deadman-switch -m 0640 "$ROOT/.env.example" /etc/deadman-switch.env
 systemctl daemon-reload
-echo 'Installed. Edit /etc/deadman-switch.env, then run: systemctl enable --now deadman-switch'
+echo 'Installed. Start with: systemctl enable --now deadman-switch, then open http://127.0.0.1:8787/ to create the owner account.'
