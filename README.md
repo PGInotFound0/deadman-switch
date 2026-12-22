@@ -8,6 +8,10 @@ A small self-hosted check-in timer written in Rust. If you miss a check-in, it s
 
 ![Deadman Switch desktop dashboard](docs/screenshots/web-desktop.png)
 
+**Tablet dashboard**
+
+![Deadman Switch tablet dashboard](docs/screenshots/web-tablet.png)
+
 **Mobile dashboard**
 
 ![Deadman Switch mobile dashboard](docs/screenshots/web-mobile.png)
@@ -62,4 +66,4 @@ The installers create a service user and state directory. The environment file i
 
 Open `android/` in Android Studio and build/install the app. Enter the server base URL and reset token. Use HTTPS. The app saves both values in its private app preferences and sends them only to the configured server.
 
-For a ready-to-install build, download the [Android debug APK from the v0.2.0 release](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.2.0/deadman-switch-android-debug-v0.2.0.apk). It is debug-signed for direct installation and is not a Play Store build.
+For a ready-to-install build, download the [Android debug APK from the v0.2.1 release](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.2.1/deadman-switch-android-debug-v0.2.1.apk). It is debug-signed for direct installation and is not a Play Store build.

@@ -1,25 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101114"><title>Deadman · Check-in console</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8f5">
+<title>Deadman Switch · Check in</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--muted:#92939e;--text:#f4f3f6;--lime:#c8f169;--line:#2c2d34;--red:#ff7f87}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#31351f 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.wrap{max-width:1100px;margin:auto;padding:28px 30px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:70px}.brand{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:700;letter-spacing:-.03em}.mark{width:37px;height:37px;border:1px solid #474a39;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:20px}.tag{border:1px solid var(--line);border-radius:99px;color:#b5b6be;padding:7px 12px;font-size:12px}.tag i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:7px;box-shadow:0 0 12px #c8f169a0}.intro{margin-bottom:30px}.eyebrow{color:var(--lime);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700}.intro h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.065em;line-height:1.04;margin:10px 0 12px}.intro p{color:var(--muted);max-width:570px;margin:0}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#1d1e23,#17181c);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 50px #00000018}.timer{min-height:280px;display:flex;flex-direction:column;justify-content:space-between}.card-head{display:flex;justify-content:space-between;align-items:center;color:#c5c5ce;font-size:13px}.clock-icon{color:var(--lime);font-size:20px}.count{font-size:clamp(47px,7vw,74px);font-variant-numeric:tabular-nums;letter-spacing:-.075em;font-weight:650;line-height:1;margin:20px 0 10px}.timer-copy{color:var(--muted);font-size:13px}.progress{height:5px;border-radius:8px;background:#303138;margin-top:24px;overflow:hidden}.progress span{height:100%;display:block;background:var(--lime);width:100%;transition:width .5s}.reset{min-height:280px;display:flex;flex-direction:column;justify-content:space-between}.reset h2{font-size:21px;letter-spacing:-.04em;margin:10px 0 5px}.reset p{color:var(--muted);font-size:13px;margin:0}.field{margin-top:22px}.field label{display:block;color:#b9bac3;font-size:12px;margin-bottom:8px}.field input{width:100%;height:45px;padding:0 13px;border-radius:11px;border:1px solid #383941;background:#111216;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:#9bbf4c;box-shadow:0 0 0 3px #c8f16918}.actions{display:flex;gap:11px;align-items:center;margin-top:17px}.button{border:0;border-radius:11px;background:var(--lime);color:#171a10;padding:12px 17px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:transform .15s,filter .15s}.button:hover{filter:brightness(1.05);transform:translateY(-1px)}.button:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:var(--muted)}.below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.mini{display:flex;gap:14px;align-items:flex-start}.mini-icon{width:36px;height:36px;flex:none;border-radius:11px;background:#25271d;color:var(--lime);display:grid;place-items:center}.mini h3{margin:0 0 3px;font-size:13px}.mini p{margin:0;color:var(--muted);font-size:12px}.toast{position:fixed;right:24px;bottom:22px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#202126;box-shadow:0 12px 35px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.toast.bad{color:var(--red)}footer{margin-top:28px;text-align:center;color:#747680;font-size:11px}@media(max-width:720px){.wrap{padding:20px 16px 40px}.top{margin-bottom:48px}.grid,.below{grid-template-columns:1fr}.timer,.reset{min-height:240px}}
+:root{color-scheme:light;--paper:#fff8f5;--surface:#fffdfc;--ink:#35293c;--muted:#685b70;--rose:#ad3e72;--blush:#f5e1eb;--lilac:#d8d0eb;--line:#eadde5;--focus:#72304f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{width:min(1120px,100%);margin:0 auto;padding:26px 34px 46px}
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--blush);color:var(--rose);font-size:21px}.brand-name{font-size:16px}.brand-note{color:var(--muted);font-weight:500}
+.connection{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.connection-mark{width:9px;height:9px;border-radius:50%;background:var(--rose)}
+main{padding-top:68px}.intro{max-width:760px;margin-bottom:48px}.eyebrow{margin:0 0 13px;color:var(--rose);font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.intro h1{max-width:740px;margin:0;font:700 clamp(46px,7vw,80px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em}.intro h1 em{color:var(--rose);font-weight:500}.intro p{max-width:520px;margin:20px 0 0;color:var(--muted);font-size:17px}
+.work{display:grid;grid-template-columns:1.04fr .96fr;gap:22px;align-items:stretch}.timer{position:relative;min-height:350px;padding:35px 38px 30px;background:var(--blush);border-radius:24px;display:flex;flex-direction:column;justify-content:space-between}.timer::before{content:"";position:absolute;top:24px;right:27px;width:62px;height:12px;border-radius:3px;background:repeating-linear-gradient(110deg,var(--rose) 0 7px,var(--lilac) 7px 14px);transform:rotate(5deg)}.timer-label{margin:0;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.count{margin:22px 0 10px;font:700 clamp(54px,7vw,82px)/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:-.07em}.timer-copy{max-width:380px;margin:0;color:var(--muted);font-size:14px}.timer-foot{padding-top:18px;border-top:1px solid #d9c9d8;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:12px}.timer-foot time{text-align:right}
+.checkin{padding:30px 34px;background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;justify-content:space-between}.checkin h2{margin:3px 0 8px;font:700 34px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em}.checkin-intro{margin:0;color:var(--muted);font-size:14px}.field{margin-top:30px}.field label{display:block;margin:0 0 8px;font-size:12px;font-weight:750;letter-spacing:.07em;color:var(--muted)}.field input{width:100%;height:52px;padding:0 15px;border:1px solid #9f8496;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.field input::placeholder{color:var(--muted);opacity:1}.field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.action-row{display:flex;align-items:center;gap:16px;margin-top:22px}.button{min-height:50px;padding:0 23px;border:0;border-radius:9px;background:var(--rose);color:#fff;font:inherit;font-size:15px;font-weight:750;cursor:pointer;transition:background-color .15s,transform .15s}.button:hover{background:#873158}.button:active{transform:translateY(1px)}.button:disabled{background:#967c8b;cursor:not-allowed}.privacy{margin:0;color:var(--muted);font-size:12px}.notice{min-height:1.5em;margin:15px 0 0;color:var(--muted);font-size:13px}.notice[data-kind="error"]{color:#862c4f}.notice[data-kind="success"]{color:#57334b}
+.note{margin:22px 0 0;color:var(--muted);font-size:13px}.note strong{color:var(--ink);font-weight:650}
+a,button{cursor:pointer}a{color:var(--rose)}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(min-width:1200px){.shell{padding-top:32px}.intro{margin-bottom:56px}}
+@media(min-width:700px) and (max-width:900px){.shell{padding-inline:26px}main{padding-top:52px}.work{grid-template-columns:1fr 1fr;gap:16px}.timer{min-height:330px;padding:28px}.checkin{padding:26px}}
+@media(max-width:699px){.shell{padding:16px 18px 30px}.top{padding-bottom:17px}.brand{gap:9px}.brand-mark{width:36px;height:36px}.brand-name{font-size:14px}.brand-note{font-size:12px}.connection{font-size:12px;gap:7px}main{padding-top:42px}.intro{margin-bottom:28px}.eyebrow{margin-bottom:10px;font-size:11px}.intro h1{font-size:clamp(43px,12vw,62px);line-height:1.01}.intro p{margin-top:14px;font-size:15px}.work{grid-template-columns:minmax(0,1fr);gap:14px}.timer{min-height:250px;padding:25px 22px 20px;border-radius:20px}.timer::before{top:18px;right:19px;width:49px}.count{margin:18px 0 8px;font-size:clamp(50px,15vw,68px)}.checkin{padding:24px 22px;border-radius:15px}.checkin h2{font-size:30px}.field{margin-top:23px}.action-row{align-items:flex-start;flex-direction:column;gap:10px;margin-top:17px}.button{width:100%;min-height:52px}.privacy{font-size:12px}.note{margin-top:16px}}
+@media(max-width:360px){.brand-note{display:none}.timer-label{max-width:calc(100% - 58px);font-size:11px;line-height:1.35}.timer::before{right:16px;width:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="mark">◷</div>Deadman <span style="color:#747680;font-weight:500">/ console</span></div><div class="tag"><i></i><span id="live">checking connection</span></div></header>
-<section class="intro"><div class="eyebrow">Personal check-in</div><h1>Stay in the loop.<br><span style="color:var(--lime)">On your terms.</span></h1><p>Your timer keeps running quietly in the background. Check in before it runs out to keep your people in the know.</p></section>
-<section class="grid"><article class="card timer"><div><div class="card-head"><span>TIME UNTIL CHECK-IN</span><span class="clock-icon">◷</span></div><div class="count" id="count">--:--:--</div><div class="timer-copy" id="timer-copy">Connecting to your switch…</div><div class="progress"><span id="bar"></span></div></div><div class="card-head"><span>Last check-in</span><span id="last">—</span></div></article>
-<article class="card reset"><div><div class="eyebrow">Quick reset</div><h2>All good? Check in.</h2><p>Reset your timer now. The next interval starts immediately.</p><div class="field"><label for="token">YOUR RESET TOKEN</label><input id="token" type="password" autocomplete="current-password" placeholder="Paste your private token"></div></div><div class="actions"><button class="button" id="reset">Reset my switch <span aria-hidden="true">↗</span></button><span class="hint">Your token stays in this browser.</span></div></article></section>
-<section class="below"><article class="card mini"><div class="mini-icon">⌁</div><div><h3>Private by design</h3><p>Your token is saved in this browser only and sent directly to your server.</p></div></article><article class="card mini"><div class="mini-icon">♧</div><div><h3>Quiet until it matters</h3><p>If the timer expires, your configured Discord destination gets the message.</p></div></article></section><footer>Self-hosted · Your server, your settings</footer>
-</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◷</span><span class="brand-name">Deadman <span class="brand-note">/ check-in</span></span></div>
+    <div class="connection"><span class="connection-mark" aria-hidden="true"></span><span id="live" aria-live="polite">Checking switch</span></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A softer way to stay in touch</p>
+      <h1 id="page-title">Still here.<br><em>Still me.</em></h1>
+      <p>A little check-in keeps your timer going and your people informed.</p>
+    </section>
+    <section class="work" aria-label="Your check-in">
+      <article class="timer" aria-labelledby="timer-heading">
+        <div>
+          <h2 class="timer-label" id="timer-heading">Time until your next check-in</h2>
+          <p class="count" id="count" aria-live="off">--:--:--</p>
+          <p class="timer-copy" id="timer-copy" aria-live="polite">Connecting to your switch…</p>
+        </div>
+        <div class="timer-foot"><span>Last check-in</span><time id="last">Loading</time></div>
+      </article>
+      <section class="checkin" aria-labelledby="checkin-heading">
+        <div>
+          <p class="eyebrow">Quick reset</p>
+          <h2 id="checkin-heading">Mark me here.</h2>
+          <p class="checkin-intro">Tap when you’re ready. Your next interval starts right away.</p>
+          <div class="field"><label for="token">Your reset token</label><input id="token" type="password" autocomplete="current-password" placeholder="Paste your private token"></div>
+        </div>
+        <div>
+          <div class="action-row"><button class="button" id="reset" type="button">I’m here</button><p class="privacy">Your token stays in this tab.</p></div>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+    <p class="note"><strong>Just you and your timer.</strong> If it runs out, your configured Discord destination gets your message.</p>
+  </main>
+</div>
 <script>
-const token=document.querySelector('#token'),button=document.querySelector('#reset');token.value=sessionStorage.getItem('dms-token')||'';
-let data=null;const fmt=n=>{n=Math.max(0,Math.floor(n));const d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60),s=n%60;return d?`${d}d ${String(h).padStart(2,'0')}h`:`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
-function toast(msg,bad=false){const el=document.querySelector('#toast');el.textContent=msg;el.className='toast show'+(bad?' bad':'');setTimeout(()=>el.className='toast',3000)}
-async function refresh(){try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error('offline');data=await r.json();document.querySelector('#live').textContent='switch connected';document.querySelector('#last').textContent=new Date(data.last_reset*1000).toLocaleString();draw()}catch{document.querySelector('#live').textContent='not connected';document.querySelector('#timer-copy').textContent='Could not reach the switch. Check your connection.'}}
-function draw(){if(!data)return;const left=data.due_at-Math.floor(Date.now()/1000);document.querySelector('#count').textContent=data.sent?'SENT':fmt(left);document.querySelector('#timer-copy').textContent=data.sent?'Your message was delivered. Reset to start a new interval.':left<=0?'Your check-in window has passed. Delivery will retry if Discord is unavailable.':'Your switch is active. Reset any time to restart the interval.';document.querySelector('#bar').style.width=Math.max(0,Math.min(100,left/data.interval_seconds*100))+'%'}
-button.onclick=async()=>{if(!token.value.trim()){toast('Enter your reset token first.',true);token.focus();return}button.disabled=true;try{const r=await fetch('/api/reset',{method:'POST',headers:{Authorization:'Bearer '+token.value}});if(r.status===204){sessionStorage.setItem('dms-token',token.value);toast('Timer reset. You’re all set.');await refresh()}else if(r.status===401)toast('That token was not accepted.',true);else toast('Reset failed. Try again shortly.',true)}catch{toast('Could not reach your server.',true)}finally{button.disabled=false}};
+const token=document.querySelector('#token'),button=document.querySelector('#reset'),notice=document.querySelector('#notice');
+token.value=sessionStorage.getItem('dms-token')||'';
+let data=null;
+const fmt=n=>{n=Math.max(0,Math.floor(n));const d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60),s=n%60;return d?`${d}d ${String(h).padStart(2,'0')}h`:`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+async function refresh(){try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error('offline');data=await r.json();document.querySelector('#live').textContent='Switch connected';document.querySelector('#last').textContent=new Date(data.last_reset*1000).toLocaleString();draw()}catch{document.querySelector('#live').textContent='Switch unreachable';document.querySelector('#last').textContent='Unavailable';document.querySelector('#timer-copy').textContent='Could not reach the switch. Check your connection.'}}
+function draw(){if(!data)return;const left=data.due_at-Math.floor(Date.now()/1000);document.querySelector('#count').textContent=data.sent?'Sent':fmt(left);document.querySelector('#timer-copy').textContent=data.sent?'Your message was delivered. Reset to start a new interval.':left<=0?'Your check-in window has passed. Delivery will retry if Discord is unavailable.':'Your switch is active. Reset any time to restart the interval.'}
+button.onclick=async()=>{if(!token.value.trim()){notice.dataset.kind='error';notice.textContent='Enter your reset token first.';token.focus();return}button.disabled=true;notice.dataset.kind='';notice.textContent='Sending your check-in…';try{const r=await fetch('/api/reset',{method:'POST',headers:{Authorization:'Bearer '+token.value}});if(r.status===204){sessionStorage.setItem('dms-token',token.value);notice.dataset.kind='success';notice.textContent='Timer reset. You’re all set.';await refresh()}else if(r.status===401){notice.dataset.kind='error';notice.textContent='That token was not accepted.'}else{notice.dataset.kind='error';notice.textContent='Reset failed. Try again shortly.'}}catch{notice.dataset.kind='error';notice.textContent='Could not reach your server.'}finally{button.disabled=false}};
 refresh();setInterval(refresh,30000);setInterval(draw,1000);
-</script></body></html>
+</script>
+</body>
+</html>
