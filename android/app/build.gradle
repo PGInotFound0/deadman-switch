@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.example.deadmanswitch'
+    compileSdk 35
+    defaultConfig { applicationId 'org.example.deadmanswitch'; minSdk 23; targetSdk 28; versionCode 1; versionName '1.0' }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Deadman Switch check-in timer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=deadman-switch
+Group=deadman-switch
+EnvironmentFile=/etc/deadman-switch.env
+ExecStart=/usr/local/bin/deadman-switch
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/deadman-switch
+
+[Install]
+WantedBy=multi-user.target
