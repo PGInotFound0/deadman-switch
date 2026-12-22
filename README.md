@@ -62,10 +62,12 @@ The installers create a service user and private state directory. Open `http://1
 
 ## Install on Windows
 
-Download and run the [Windows x86_64 installer](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.3.0/deadman-switch-setup-v0.3.0-windows-x86_64.exe) as Administrator. It bundles the app and registers a restartable Task Scheduler task. Open `http://localhost:8787/` to create the owner account and configure your Discord message and interval. The service data is stored under `%ProgramData%\Deadman Switch` with access limited to SYSTEM and local administrators.
+Download and run the [Windows x86_64 installer](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.4.0/deadman-switch-setup-v0.4.0-windows-x86_64.exe) as Administrator. It bundles the app and registers a restartable Task Scheduler task. Open `http://localhost:8787/` to create the owner account and configure your Discord message and interval. The service data is stored under `%ProgramData%\Deadman Switch` with access limited to SYSTEM and local administrators.
 
 ## Android app
 
 Open `android/` in Android Studio and build/install the app. Enter the server’s HTTPS address; the app opens the same dashboard for account creation, sign-in, check-ins, and settings. The Android app requires HTTPS.
 
-For a ready-to-install build, download the [Android debug APK from the v0.3.0 release](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.3.0/deadman-switch-android-debug-v0.3.0.apk). It is debug-signed for direct installation and is not a Play Store build.
+The app can send local reminders while it is closed. Use the slider above the dashboard to choose Off or a repeat frequency from 1 hour to 7 days; it defaults to daily. Reminders repeat while the switch is active and stop at the deadline. Android may defer notification delivery under battery restrictions.
+
+For a ready-to-install build, download the [Android debug APK from the v0.4.0 release](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.4.0/deadman-switch-android-debug-v0.4.0.apk). It is debug-signed for direct installation and is not a Play Store build.
