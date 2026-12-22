@@ -1,0 +1,42 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing GitHub release tag to add Windows assets to
+        required: true
+        default: v0.2.1
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Windows binary
+        run: cargo build --locked --release
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { '${{ inputs.version }}' } else { $env:GITHUB_REF_NAME }
+          $stage = Join-Path $env:RUNNER_TEMP "deadman-switch-$version"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item target/release/deadman-switch.exe $stage
+          Compress-Archive -Path "$stage/deadman-switch.exe" -DestinationPath "deadman-switch-$version-windows-x86_64.zip"
+          Copy-Item install/windows.ps1 deadman-switch-windows-installer.ps1
+          $hash = (Get-FileHash "deadman-switch-$version-windows-x86_64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  deadman-switch-$version-windows-x86_64.zip" | Set-Content "deadman-switch-$version-windows-SHA256SUMS" -Encoding ascii
+      - name: Publish Windows assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { '${{ inputs.version }}' } else { $env:GITHUB_REF_NAME }
+          gh release upload $version "deadman-switch-$version-windows-x86_64.zip" "deadman-switch-$version-windows-SHA256SUMS" deadman-switch-windows-installer.ps1
