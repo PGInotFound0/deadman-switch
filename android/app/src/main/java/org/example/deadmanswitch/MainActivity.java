@@ -3,12 +3,14 @@ package org.example.deadmanswitch;
 import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.JavascriptInterface;
@@ -30,6 +32,7 @@ public final class MainActivity extends Activity {
     private EditText server;
     private WebView web;
     private SeekBar reminder;
+    private Button battery;
     private TextView reminderValue;
     private String origin;
     private long lastReset, dueAt;
@@ -119,7 +122,21 @@ public final class MainActivity extends Activity {
             @Override public void onStartTrackingTouch(SeekBar bar) {}
             @Override public void onStopTrackingTouch(SeekBar bar) {}
         });
-        panel.addView(reminder, new LinearLayout.LayoutParams(-1, dp(32))); return panel;
+        panel.addView(reminder, new LinearLayout.LayoutParams(-1, dp(32)));
+        battery = new Button(this); battery.setTextColor(ROSE); battery.setTextSize(12); battery.setAllCaps(false); battery.setBackgroundColor(Color.TRANSPARENT); panel.addView(battery, new LinearLayout.LayoutParams(-1, dp(38)));
+        updateBatteryStatus();
+        battery.setOnClickListener(v -> {
+            if (Build.VERSION.SDK_INT >= 23) startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+        });
+        battery.setContentDescription("Allow background reminders to bypass battery optimization");
+        return panel;
+    }
+
+    private void updateBatteryStatus() {
+        if (battery == null) return;
+        boolean exempt = Build.VERSION.SDK_INT < 23 || ((PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName());
+        battery.setText(exempt ? "Background reminders: unrestricted" : "Allow background reminders to run reliably");
+        battery.setEnabled(!exempt);
     }
 
     private void updateReminderLabel(int hours) {
@@ -148,5 +165,6 @@ public final class MainActivity extends Activity {
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private android.content.SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
     @Override public void onBackPressed() { if (web != null && web.canGoBack()) web.goBack(); else showConnect(); }
+    @Override protected void onResume() { super.onResume(); updateBatteryStatus(); }
     @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
 }

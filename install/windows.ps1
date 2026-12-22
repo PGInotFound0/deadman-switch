@@ -1,4 +1,4 @@
-param([string]$BinaryPath, [string]$Version = '0.4.0')
+param([string]$BinaryPath, [string]$Version = '0.4.1')
 $ErrorActionPreference = 'Stop'
 $TaskName = 'Deadman Switch'
 $InstallDir = Join-Path $env:ProgramFiles 'Deadman Switch'
