@@ -64,11 +64,7 @@ The installers create a service user and state directory. The environment file i
 
 ## Install on Windows
 
-Open PowerShell as Administrator and run the [Windows installer](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.2.1/deadman-switch-windows-installer.ps1). It downloads the Windows x86_64 binary, prompts for the reset token, Discord webhook, message, and interval, then registers a restartable Task Scheduler task. The configuration is stored under `%ProgramData%\Deadman Switch` with access limited to SYSTEM and local administrators. The dashboard listens on `http://localhost:8787/`.
-
-```powershell
-irm https://github.com/PGInotFound0/deadman-switch/releases/download/v0.2.1/deadman-switch-windows-installer.ps1 | iex
-```
+Download and run the [Windows x86_64 installer](https://github.com/PGInotFound0/deadman-switch/releases/download/v0.2.1/deadman-switch-setup-v0.2.1-windows-x86_64.exe) as Administrator. It bundles the app, prompts for the reset token, Discord webhook, message, optional media URL, and interval, then registers a restartable Task Scheduler task. The configuration is stored under `%ProgramData%\Deadman Switch` with access limited to SYSTEM and local administrators. The dashboard listens on `http://localhost:8787/`.
 
 ## Android app
 

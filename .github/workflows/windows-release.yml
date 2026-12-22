@@ -31,12 +31,17 @@ jobs:
           Copy-Item target/release/deadman-switch.exe $stage
           Compress-Archive -Path "$stage/deadman-switch.exe" -DestinationPath "deadman-switch-$version-windows-x86_64.zip"
           Copy-Item install/windows.ps1 deadman-switch-windows-installer.ps1
-          $hash = (Get-FileHash "deadman-switch-$version-windows-x86_64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  deadman-switch-$version-windows-x86_64.zip" | Set-Content "deadman-switch-$version-windows-SHA256SUMS" -Encoding ascii
+          choco install innosetup --yes --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$($version.TrimStart('v'))" install/windows-installer.iss
+          $zipHash = (Get-FileHash "deadman-switch-$version-windows-x86_64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $exePath = "target/installer/deadman-switch-setup-v$($version.TrimStart('v'))-windows-x86_64.exe"
+          $exeHash = (Get-FileHash $exePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          @("$zipHash  deadman-switch-$version-windows-x86_64.zip", "$exeHash  $(Split-Path $exePath -Leaf)") | Set-Content "deadman-switch-$version-windows-SHA256SUMS" -Encoding ascii
       - name: Publish Windows assets
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           $version = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { '${{ inputs.version }}' } else { $env:GITHUB_REF_NAME }
-          gh release upload $version "deadman-switch-$version-windows-x86_64.zip" "deadman-switch-$version-windows-SHA256SUMS" deadman-switch-windows-installer.ps1
+          $setup = "target/installer/deadman-switch-setup-v$($version.TrimStart('v'))-windows-x86_64.exe"
+          gh release upload --clobber $version "deadman-switch-$version-windows-x86_64.zip" $setup "deadman-switch-$version-windows-SHA256SUMS" deadman-switch-windows-installer.ps1

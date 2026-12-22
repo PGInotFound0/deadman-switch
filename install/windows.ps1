@@ -1,5 +1,5 @@
+param([string]$BinaryPath, [string]$Version = '0.2.1')
 $ErrorActionPreference = 'Stop'
-$Version = '0.2.1'
 $TaskName = 'Deadman Switch'
 $InstallDir = Join-Path $env:ProgramFiles 'Deadman Switch'
 $DataDir = Join-Path $env:ProgramData 'Deadman Switch'
@@ -12,10 +12,17 @@ if (-not $principalCheck.IsInRole([Security.Principal.WindowsBuiltInRole]::Admin
 }
 
 New-Item -ItemType Directory -Force -Path $InstallDir, $DataDir | Out-Null
-$archive = Join-Path $env:TEMP "deadman-switch-$Version-windows-x86_64.zip"
-Invoke-WebRequest -Uri "$Release/deadman-switch-v$Version-windows-x86_64.zip" -OutFile $archive
-Expand-Archive -Path $archive -DestinationPath $InstallDir -Force
-Remove-Item $archive -Force
+if ($BinaryPath) {
+    if (-not (Test-Path -LiteralPath $BinaryPath)) { throw 'Bundled Windows binary is missing.' }
+    if ([IO.Path]::GetFullPath($BinaryPath) -ne [IO.Path]::GetFullPath((Join-Path $InstallDir 'deadman-switch.exe'))) {
+        Copy-Item -LiteralPath $BinaryPath -Destination (Join-Path $InstallDir 'deadman-switch.exe') -Force
+    }
+} else {
+    $archive = Join-Path $env:TEMP "deadman-switch-$Version-windows-x86_64.zip"
+    Invoke-WebRequest -Uri "$Release/deadman-switch-v$Version-windows-x86_64.zip" -OutFile $archive
+    Expand-Archive -Path $archive -DestinationPath $InstallDir -Force
+    Remove-Item $archive -Force
+}
 
 $acl = Get-Acl $DataDir
 $acl.SetAccessRuleProtection($true, $false)
